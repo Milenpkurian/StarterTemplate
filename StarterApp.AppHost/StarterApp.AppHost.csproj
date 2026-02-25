@@ -1,0 +1,16 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.1.1">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>15ae3921-7f1a-4adc-b6e6-b18be36344e5</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\StarterApp.ApiService\StarterApp.ApiService.csproj" />
+    <ProjectReference Include="..\StarterApp.Web\StarterApp.Web.csproj" />
+  </ItemGroup>
+
+</Project>
