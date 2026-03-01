@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="StarterApp.ApiService\StarterApp.ApiService.csproj" />
+  <Project Path="StarterApp.AppHost\StarterApp.AppHost.csproj" />
+  <Project Path="StarterApp.ServiceDefaults\StarterApp.ServiceDefaults.csproj" />
+  <Project Path="StarterApp.Web\StarterApp.Web.csproj" />
+</Solution>
