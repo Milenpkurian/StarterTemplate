@@ -1,0 +1,116 @@
+SaaS Starter Template (.NET 10 + Supabase):
+  ☐ [TODAY] Supabase auth implementation plan @today @auth @supabase
+    ✔ Add Supabase auth settings (Url, Issuer, JWKS, Audience) to config/options @config @started(26-03-01 20:11) @done(26-03-01 20:11) @lasted(34s)
+    ✔ Configure JwtBearer authentication in API with issuer/audience/signing key validation @jwt @started(26-03-01 18:56) @done(26-03-01 20:11) @lasted(1h15m26s)
+    ☐ Add authorization policies (User, Admin, Service) and default protection for private endpoints @policies
+    ☐ Add CurrentUser abstraction from JWT claims (sub/email/role/org) @identity
+    ☐ Add smoke tests: valid token passes, invalid issuer/audience fails, anonymous is blocked @testing
+
+  ☐ [P0] Fix local build/restore reliability for AppHost and document prerequisites @infra @today
+    ☐ Verify Aspire SDK/workload setup and pin required versions in docs @aspire @devex
+    ☐ Add bootstrap script for fresh machine setup (dotnet + tools + restore checks) @onboarding
+
+  ☐ [P0] Establish vertical slice architecture baseline @architecture @vertical-slice
+    ☐ Organize by features (Auth, Organizations, Projects, Billing) across API + Application layers @features
+    ☐ Define per-slice folders: Endpoints, Contracts, Handlers, Validators, Policies @structure
+    ☐ Keep shared code minimal (cross-cutting only) and avoid generic repository layers @boundaries
+    ☐ Add slice-level tests and dependency guardrails @quality
+
+  ☐ [P0] Implement Supabase auth integration in API service @auth @security
+    ☐ Configure JwtBearer using Supabase issuer/JWKS/audience validation @jwt
+    ☐ Add authorization policies for user/admin/service roles @policies
+    ☐ Add current-user abstraction (user id, email, roles, org claims) @identity
+    ☐ Protect all non-public endpoints with authorization by default @hardening
+
+  ☐ [P0] Implement organization/tenant model end-to-end @multitenancy @security
+    ☐ Define core entities: Organization, Membership, Invitation, ApiKey, AuditEvent @domain
+    ☐ Resolve tenant context from route/subdomain/header with validation @tenant-resolution
+    ☐ Enforce tenant boundary in services and repositories @isolation
+    ☐ Add tenant-scoped authorization handlers @authz
+
+  ☐ [P0] Design PostgreSQL schema for SaaS core with Supabase-first migrations @database @supabase
+    ☐ Create SQL migrations for users/profiles/orgs/memberships/projects/billing metadata @schema
+    ☐ Add indexes, unique constraints, and FK cascade rules @performance
+    ☐ Add seed script for local/dev baseline data @seed
+    ☐ Add migration naming/versioning conventions and rollback guidance @runbook
+
+  ☐ [P0] Enforce Row Level Security (RLS) for every tenant-owned table @rls @security @critical
+    ☐ Enable RLS by default for tenant tables @postgres
+    ☐ Add policies for select/insert/update/delete using auth.uid() + org membership @policy
+    ☐ Add explicit service-role-only pathways for backend jobs/admin tasks @service-role
+    ☐ Add SQL tests/smoke checks to verify cross-tenant access is impossible @verification
+
+  ☐ [P0] Add secrets and configuration management strategy @config @security
+    ☐ Define strongly-typed options classes and validate on startup @options
+    ☐ Separate client publishable key vs server service-role key usage @key-hygiene
+    ☐ Add environment matrix (local, dev, staging, prod) and required vars @environments
+    ☐ Document secret storage approach (user-secrets locally, vault in cloud) @operations
+
+  ☐ [P0] Add core operational middleware in API/Web @platform @security
+    ☐ Add rate limiting policies (global + endpoint-specific) @ratelimit
+    ☐ Add forwarded headers/proxy hardening for production deployments @network
+    ☐ Add request correlation and structured logging enrichment @observability
+    ☐ Add ProblemDetails contract standardization and exception mapping @api
+
+  ☐ [P1] Replace sample weather endpoints/UI with SaaS starter vertical slices @starter-core
+    ☐ Auth onboarding: sign in, callback handling, session validation @onboarding
+    ☐ Org management: create org, invite member, accept invite, role assignment @orgs
+    ☐ Starter business module (e.g., projects/workspaces CRUD) @module
+    ☐ Admin module for tenant inspection and support tooling @admin
+
+  ☐ [P1] Add background processing pattern for async workflows @reliability
+    ☐ Implement outbox table and dispatcher for reliable events @outbox
+    ☐ Add worker service for email/webhooks/retries @worker
+    ☐ Add idempotency keys for externally triggered operations @idempotency
+
+  ☐ [P1] Add billing/subscription abstraction layer @billing @saas
+    ☐ Define plan model, entitlements, and quota definitions @plans
+    ☐ Add usage metering events and periodic aggregation @metering
+    ☐ Add feature-flag checks by plan/entitlement @entitlements
+    ☐ Integrate payment provider behind an interface (Stripe/LemonSqueezy later) @provider-agnostic
+
+  ☐ [P1] Add caching and performance baseline @performance
+    ☐ Add distributed cache for expensive tenant reads @cache
+    ☐ Add output caching strategy with tenant-safe vary keys @web
+    ☐ Add database query performance checks for high-traffic endpoints @profiling
+
+  ☐ [P1] Add API lifecycle governance @api
+    ☐ Introduce API versioning strategy from day 1 @versioning
+    ☐ Add OpenAPI grouping, auth docs, and example responses @docs
+    ☐ Add contract tests for key endpoints @testing
+
+  ☐ [P1] Add testing pyramid and quality gates @testing @quality
+    ☐ Unit tests for domain and application rules @unit
+    ☐ Integration tests for auth, RLS, tenant isolation, and core flows @integration
+    ☐ Minimal end-to-end tests for critical user journeys @e2e
+    ☐ Add mutation or property-based tests for sensitive business rules @advanced
+
+  ☐ [P1] Add CI/CD and supply-chain safeguards @cicd @security
+    ☐ GitHub Actions: restore/build/test/analyzers @ci
+    ☐ Add DB migration checks and drift detection in pipeline @database
+    ☐ Add dependency/license/security scanning @supply-chain
+    ☐ Add release workflow with environment promotion strategy @release
+
+  ☐ [P1] Add containerization and deployment templates @deployment
+    ☐ Add production Dockerfiles for API/Web/worker @containers
+    ☐ Add Aspire deployment guidance for target platform (ACA/K8s) @aspire
+    ☐ Add environment-specific configuration overlays @ops
+    ☐ Add health/readiness/liveness probes aligned with platform @sre
+
+  ☐ [P2] Add observability SLO baseline @observability
+    ☐ Define metrics for auth failures, tenant errors, latency, and saturation @slo
+    ☐ Add dashboards and alert rules for API + DB + queue/worker @monitoring
+    ☐ Add trace sampling strategy and PII-safe logging policy @privacy
+
+  ☐ [P2] Add developer experience and docs completeness @devex
+    ☐ Add root README with architecture diagram and quick-start @docs
+    ☐ Add CONTRIBUTING, coding standards, and branching strategy @team
+    ☐ Add ADR folder for major architecture decisions @adr
+    ☐ Add troubleshooting guide for Supabase local/dev/prod issues @support
+
+  ☐ [P2] Add compliance and audit foundations @compliance
+    ☐ Implement immutable audit log for sensitive actions @audit
+    ☐ Add data retention and soft-delete/archive policy @governance
+    ☐ Add privacy controls for data export/delete requests @privacy
+
+Archive:
