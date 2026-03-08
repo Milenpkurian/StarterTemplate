@@ -2,7 +2,7 @@ SaaS Starter Template (.NET 10 + Supabase):
   ☐ [TODAY] Supabase auth implementation plan @today @auth @supabase
     ✔ Add Supabase auth settings (Url, Issuer, JWKS, Audience) to config/options @config @started(26-03-01 20:11) @done(26-03-01 20:11) @lasted(34s)
     ✔ Configure JwtBearer authentication in API with issuer/audience/signing key validation @jwt @started(26-03-01 18:56) @done(26-03-01 20:11) @lasted(1h15m26s)
-    ☐ Add authorization policies (User, Admin, Service) and default protection for private endpoints @policies
+    ☐ Add authorization policies (User, Admin, Service) and default protection for private endpoints @policies @started(26-03-02 23:18)
     ☐ Add CurrentUser abstraction from JWT claims (sub/email/role/org) @identity
     ☐ Add smoke tests: valid token passes, invalid issuer/audience fails, anonymous is blocked @testing
 
