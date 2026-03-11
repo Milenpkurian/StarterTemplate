@@ -42,4 +42,4 @@ app.MapRazorComponents<App>()
 
 app.MapDefaultEndpoints();
 
-await app.RunAsync().ConfigureAwait(false);
+await app.RunAsync();

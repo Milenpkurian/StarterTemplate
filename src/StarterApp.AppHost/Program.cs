@@ -11,5 +11,4 @@ builder.AddProject<Projects.StarterApp_Web>("webfrontend")
 
 await builder
     .Build()
-    .RunAsync()
-    .ConfigureAwait(false);
+    .RunAsync();

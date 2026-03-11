@@ -1,3 +1,3 @@
-namespace StarterApp.ApiService.Auth.Models;
+namespace StarterApp.ApiService.Auth.Contracts;
 
-internal record SignupRequest(string Email, string Password, string FullName);
+internal sealed record SignupRequest(string Email, string Password);

@@ -1,3 +1,3 @@
-namespace StarterApp.ApiService.Auth.Models;
+namespace StarterApp.ApiService.Auth.Contracts;
 
-internal record AuthResponse(string AccessToken, string RefreshToken, string Email);
+internal sealed record AuthResponse(string AccessToken, string RefreshToken, string Email, List<string> Roles);

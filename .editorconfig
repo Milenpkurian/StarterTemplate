@@ -14,6 +14,16 @@ dotnet_diagnostic.CS8601.severity = error
 dotnet_diagnostic.CS8602.severity = error
 dotnet_diagnostic.CS8603.severity = error
 dotnet_diagnostic.CS8604.severity = error
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.MA0004.severity = none
+
+# DI Services - instantiated by dependency injection
+[**/Auth/Services/*.cs]
+dotnet_diagnostic.CA1812.severity = none
+
+# Request/Response DTOs - instantiated by model binding
+[**/Auth/Contracts/*.cs]
+dotnet_diagnostic.CA1812.severity = none
 
 # Code style rules
 dotnet_style_qualification_for_field = false:warning
